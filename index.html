@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#0b1720" />
+  <meta name="description" content="根据小说《六爻》改编的像素风移动端闯关小游戏" />
+  <title>六爻：扶摇问道</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="gameShell">
+    <canvas id="game" width="960" height="540" aria-label="六爻扶摇问道游戏画面"></canvas>
+    <section id="loading" class="panel"><div class="seal">爻</div><h1>六爻<br><small>扶摇问道</small></h1><p id="loadText">正在聚拢天地灵气…</p></section>
+    <section id="menu" class="panel hidden">
+      <p class="eyebrow">像素国风 · 横版闯关</p><h1>六爻<br><small>扶摇问道</small></h1>
+      <p class="verse">抟扶摇而上九万里，同行之人即是归处。</p>
+      <button id="startBtn">踏上仙途</button><button id="continueBtn" class="ghost">继续前缘</button>
+      <button id="chapterBtn" class="ghost">关卡回溯</button>
+      <p class="hint">移动 ← → / A D　跳跃 ↑ / W　霜刃 J　符咒 K</p>
+    </section>
+    <section id="chapters" class="panel hidden"><h2>关卡回溯</h2><div id="chapterGrid"></div><button data-close="chapters" class="ghost">返回</button></section>
+    <section id="dialog" class="dialog hidden"><img id="portrait" alt="人物立绘"><div><b id="speaker"></b><p id="dialogText"></p><span>点击继续 ▾</span></div></section>
+    <section id="pause" class="panel hidden"><h2>暂停</h2><button id="resumeBtn">继续</button><button id="restartBtn" class="ghost">重来本关</button><button id="homeBtn" class="ghost">返回标题</button></section>
+    <section id="result" class="panel hidden"><p class="eyebrow" id="resultEyebrow"></p><h2 id="resultTitle"></h2><p id="resultText"></p><div id="resultStats"></div><button id="nextBtn">继续前行</button></section>
+    <div id="hud" class="hidden"><div class="bars"><span>命</span><i><em id="hpBar"></em></i><span>灵</span><i><em id="mpBar"></em></i></div><div id="quest"></div><div id="hudActions"><button id="musicBtn" aria-label="音乐开关">♫</button><button id="pauseBtn" aria-label="暂停">Ⅱ</button></div></div>
+    <div id="toast"></div>
+    <div id="touch" class="hidden"><div class="dpad"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="jump">▲</button></div><div class="actions"><button data-key="spell">符</button><button data-key="attack">斩</button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
